@@ -1,132 +1,22 @@
-  return {
-    "ThePrimeagen/refactoring.nvim",
-    vscode = true,
-    dependencies = {
-      { "nvim-lua/plenary.nvim", vscode = true },
-      { "nvim-treesitter/nvim-treesitter" },
-    },
-    keys = {
-      {
-        "<leader>rm",
-        function()
-          require("refactoring").select_refactor {
-            show_success_message = true,
-          }
-        end,
-        mode = { "n", "v" },
-        desc = "Refactoring Menu",
-      },
-      {
-        "<leader>re",
-        function()
-          require("refactoring").refactor "Extract Function"
-        end,
-        desc = "Extract",
-        mode = "x",
-      },
-      {
-        "<leader>rf",
-        function()
-          require("refactoring").refactor "Extract Function To File"
-        end,
-        desc = "Extract to file",
-        mode = "x",
-      },
-      {
-        "<leader>rv",
-        function()
-          require("refactoring").refactor "Extract Variable"
-        end,
-        desc = "Extract variable",
-        mode = "x",
-      },
-      {
-        "<leader>ri",
-        function()
-          require("refactoring").refactor "Inline Variable"
-        end,
-        desc = "Inline variable",
-        mode = { "n", "x" },
-      },
-      {
-        "<leader>rI",
-        function()
-          require("refactoring").refactor "Inline Function"
-        end,
-        desc = "Inline function",
-        mode = { "n" },
-      },
-      {
-        "<leader>rb",
-        function()
-          require("refactoring").refactor "Extract Block"
-        end,
-        desc = "Extract block",
-      },
-      {
-        "<leader>rB",
-        function()
-          require("refactoring").refactor "Extract Block To File"
-        end,
-        desc = "Extract block to file",
-      },
-      -- Debug variable
-      {
-        "<leader>dv",
-        function()
-          require("refactoring").debug.print_var {
-            show_success_message = true,
-            below = true,
-          }
-        end,
-        mode = { "n", "x" },
-        desc = "Print below variables",
-      },
-      {
-        "<leader>dV",
-        function()
-          require("refactoring").debug.print_var {
-            show_success_message = true,
-            below = false,
-          }
-        end,
-        mode = { "n", "x" },
-        desc = "Print above variables",
-      },
-      -- Clean up debugging
-      {
-        "<leader>dc",
-        function()
-          require("refactoring").debug.cleanup {
-            force = true,
-            show_success_message = true,
-          }
-        end,
-        desc = "Clear debugging",
-      },
-    },
-    opts = {
-      prompt_func_return_type = {
-        go = false,
-        java = false,
+require("refactoring").setup { show_success_message = true }
 
-        cpp = false,
-        c = false,
-        h = false,
-        hpp = false,
-        cxx = false,
-      },
-      prompt_func_param_type = {
-        go = false,
-        java = false, 
+-- These return operator keys, so in normal mode follow with a textobject (e.g. <leader>reip)
+local map = function(mode, lhs, fn, desc) vim.keymap.set(mode, lhs, fn, { desc = desc, expr = true }) end
+local r = function(name) return function() return require("refactoring")[name]() end end
+local d = function(name, loc, suffix)
+  return function() return require("refactoring.debug")[name] { output_location = loc } .. (suffix or "") end
+end
 
-        cpp = false,
-        c = false,
-        h = false,
-        hpp = false,
-        cxx = false,
-      },
-      printf_statements = {},
-      print_var_statements = {},
-    },
-  }
+vim.keymap.set({ "n", "x" }, "<leader>rm", function() require("refactoring").select_refactor() end, { desc = "Refactoring Menu" })
+map({ "n", "x" }, "<leader>re", r "extract_func", "Extract function")
+map({ "n", "x" }, "<leader>rf", r "extract_func_to_file", "Extract function to file")
+map({ "n", "x" }, "<leader>rv", r "extract_var", "Extract variable")
+map({ "n", "x" }, "<leader>ri", r "inline_var", "Inline variable")
+map({ "n", "x" }, "<leader>rI", r "inline_func", "Inline function")
+-- Debug print
+map("n", "<leader>dv", d("print_var", "below", "iw"), "Print variable below")
+map("x", "<leader>dv", d("print_var", "below"), "Print variable below")
+map("n", "<leader>dV", d("print_var", "above", "iw"), "Print variable above")
+map("x", "<leader>dV", d("print_var", "above"), "Print variable above")
+-- cleanup is an operator too; run it over the whole buffer
+map("n", "<leader>dc", function() return "gg" .. require("refactoring.debug").cleanup { restore_view = true } .. "G" end, "Clear debug prints")
