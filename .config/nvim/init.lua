@@ -11,9 +11,9 @@ vim.pack.add {
   gh "nvim-tree/nvim-web-devicons",
   gh "MunifTanjim/nui.nvim",
   gh "lewis6991/async.nvim",
-  { src = gh "catppuccin/nvim", name = "catppuccin" },
-  { src = gh "akinsho/bufferline.nvim", version = vim.version.range "*" },
-  { src = gh "saghen/blink.cmp", version = vim.version.range "1" },
+  { src = gh "catppuccin/nvim",             name = "catppuccin" },
+  { src = gh "akinsho/bufferline.nvim",     version = vim.version.range "*" },
+  { src = gh "saghen/blink.cmp",            version = vim.version.range "1" },
   { src = gh "nvim-neo-tree/neo-tree.nvim", version = "v3.x" },
   gh "max397574/better-escape.nvim",
   gh "NvChad/nvim-colorizer.lua",
@@ -78,3 +78,36 @@ vim.lsp.enable {
   "tailwindcss",
   "ts_ls",
 }
+
+
+if vim.env.SSH_TTY then
+  local osc52 = require('vim.ui.clipboard.osc52')
+  vim.g.clipboard = {
+    name = 'OSC 52',
+    copy = {
+      ['+'] = osc52.copy('+'),
+      ['*'] = osc52.copy('*'),
+    },
+    paste = {
+      ['+'] = osc52.paste('+'),
+      ['*'] = osc52.paste('*'),
+    },
+  }
+end
+
+if vim.env.SSH_TTY then
+  local osc52 = require('vim.ui.clipboard.osc52')
+  vim.g.clipboard = {
+    name = 'OSC 52',
+    copy = {
+      ['+'] = osc52.copy('+'),
+      ['*'] = osc52.copy('*'),
+    },
+    paste = {
+      ['+'] = osc52.paste('+'),
+      ['*'] = osc52.paste('*'),
+    },
+  }
+end
+
+vim.opt.clipboard = 'unnamedplus' -- if you use it
