@@ -5,8 +5,7 @@
     "lua/?/init.lua"
   ],
   "diagnostics.globals": [
-    "vim",
-    "Snacks"
+    "vim"
   ],
   "workspace.checkThirdParty": false,
   "workspace.library": [

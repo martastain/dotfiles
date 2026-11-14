@@ -6,14 +6,26 @@ return {
   filetypes = {
     "javascript",
     "javascriptreact",
-    "javascript.jsx",
     "typescript",
     "typescriptreact",
-    "typescript.tsx",
     "vue",
     "svelte",
     "astro",
   },
+  -- Server-specific requests; without a handler the server crashes with MethodNotFound
+  handlers = {
+    ["eslint/noLibrary"] = function() return {} end,
+    ["eslint/probeFailed"] = function() return {} end,
+    ["eslint/openDoc"] = function(_, result)
+      if result and result.url then
+        vim.ui.open(result.url)
+      end
+      return {}
+    end,
+    ["eslint/confirmESLintExecution"] = function() return 4 end, -- approved
+  },
+  -- Only start when one of the config files below is found
+  workspace_required = true,
   root_markers = {
     ".eslintrc",
     ".eslintrc.js",

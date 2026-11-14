@@ -6,11 +6,9 @@ map('n', '<PageDown>', '25<Down>')
 map('v', '<PageUp>', '25<Up>')
 map('v', '<PageDown>', '25<Down>')
 
-map('n', '<leader>x', ':bd<CR>', { silent = true })
 map('n', '<tab>', ':bnext<CR>', { silent = true })
 map('n', '<s-tab>', ':bprev<CR>', { silent = true })
 
-map("n", "<C-n>", ":Neotree filesystem toggle left<CR>", { silent = true })
 map("n", "<C-o>", ":Neotree filesystem toggle left<CR>", { silent = true })
 
 -- Clear search with <esc>

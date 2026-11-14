@@ -1,14 +1,6 @@
 local fzflua = require "fzf-lua"
 fzflua.register_ui_select() -- register fzflua as vim.ui.select
 fzflua.setup {
-  previewers = {
-    builtin = {
-      extensions = {
-        ["png"] = { "chafa" },
-        ["jpg"] = { "chafa" },
-      },
-    },
-  },
   fzf_opts = {
     ["--cycle"] = false,
   },

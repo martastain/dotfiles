@@ -1,8 +1,6 @@
 require "config.options"
 require "config.autocmds"
 
-vim.opt.termguicolors = true
-
 local gh = function(repo) return "https://github.com/" .. repo end
 
 -- Install/update: :lua vim.pack.update()   Remove: :lua vim.pack.del { "name" }
@@ -58,7 +56,6 @@ for _, name in ipairs {
   "refactoring",
   "treesitter",
   "ui",
-  "visualmulti",
   "lua",
   "typescript",
 } do
@@ -75,25 +72,9 @@ vim.lsp.enable {
   "lua_ls",
   "pyright",
   "ruff",
-  "tailwindcss",
   "ts_ls",
+  "tsgo",
 }
-
-
-if vim.env.SSH_TTY then
-  local osc52 = require('vim.ui.clipboard.osc52')
-  vim.g.clipboard = {
-    name = 'OSC 52',
-    copy = {
-      ['+'] = osc52.copy('+'),
-      ['*'] = osc52.copy('*'),
-    },
-    paste = {
-      ['+'] = osc52.paste('+'),
-      ['*'] = osc52.paste('*'),
-    },
-  }
-end
 
 if vim.env.SSH_TTY then
   local osc52 = require('vim.ui.clipboard.osc52')

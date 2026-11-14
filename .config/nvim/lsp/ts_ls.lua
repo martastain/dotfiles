@@ -1,18 +1,16 @@
-local Lsp = require "utils.lsp"
--- NOTE: npm install -g typescript typescript-language-server
+local Ts = require "utils.typescript"
+-- NOTE: npm install -g typescript-language-server
+-- Only for projects with TypeScript < 7 in node_modules; everything else uses lsp/tsgo.lua
 return {
-  on_attach = Lsp.on_attach,
   init_options = { hostInfo = "neovim" },
   cmd = { "typescript-language-server", "--stdio" },
   filetypes = {
     "javascript",
     "javascriptreact",
-    "javascript.jsx",
     "typescript",
     "typescriptreact",
-    "typescript.tsx",
   },
-  root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" },
+  root_dir = Ts.root_dir "ts_ls",
   settings = {
     typescript = {
       -- Inlay Hints preferences

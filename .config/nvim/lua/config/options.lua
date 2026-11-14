@@ -70,6 +70,7 @@ opt.fillchars = {
 opt.foldlevel = 99
 opt.smoothscroll = true
 opt.foldmethod = "expr"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 opt.foldtext = ""
 
 -- Diagnostic settings

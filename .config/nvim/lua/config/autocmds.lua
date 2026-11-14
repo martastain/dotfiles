@@ -36,10 +36,10 @@ vim.api.nvim_create_autocmd("BufReadPost", {
   callback = function(event)
     local exclude = { "gitcommit" }
     local buf = event.buf
-    if vim.tbl_contains(exclude, vim.bo[buf].filetype) or vim.b[buf].lazyvim_last_loc then
+    if vim.tbl_contains(exclude, vim.bo[buf].filetype) or vim.b[buf].my_nvim_last_loc then
       return
     end
-    vim.b[buf].lazyvim_last_loc = true
+    vim.b[buf].my_nvim_last_loc = true
     local mark = vim.api.nvim_buf_get_mark(buf, '"')
     local lcount = vim.api.nvim_buf_line_count(buf)
     if mark[1] > 0 and mark[1] <= lcount then
@@ -95,7 +95,7 @@ vim.api.nvim_create_autocmd("FileType", {
 -- wrap and check for spell in text filetypes
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup "wrap_spell",
-  pattern = { "*.txt", "*.tex", "*.typ", "gitcommit", "markdown" },
+  pattern = { "text", "tex", "plaintex", "typst", "gitcommit", "markdown" },
   callback = function()
     vim.opt_local.wrap = true
     vim.opt_local.spell = true
@@ -141,15 +141,6 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
   end,
 })
 
--- Set filetype for .toml files
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-  group = augroup "toml_filetype",
-  pattern = { "*.tomg-config*" },
-  callback = function()
-    vim.opt_local.filetype = "toml"
-  end,
-})
-
 -- Set filetype for .jinja files
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
   group = augroup "jinja_filetype",
@@ -180,9 +171,13 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 -- LSP
 local completion = vim.g.completion_mode or "blink" -- or 'native'
 vim.api.nvim_create_autocmd("LspAttach", {
+  group = augroup "lsp_attach",
   callback = function(args)
     local client = vim.lsp.get_client_by_id(args.data.client_id)
     if client then
+      -- Keymaps for every server
+      require("utils.lsp").on_attach(client, args.buf)
+
       -- Built-in completion
       if completion == "native" and client:supports_method "textDocument/completion" then
         vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
