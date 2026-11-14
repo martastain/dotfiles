@@ -91,4 +91,4 @@ if vim.env.SSH_TTY then
   }
 end
 
-vim.opt.clipboard = 'unnamedplus' -- if you use it
+vim.opt.clipboard = 'unnamedplus'
